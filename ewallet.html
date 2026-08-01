@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Pembayaran E-Wallet - Dottie Wear</title>
+    <!-- Google Fonts: Poppins (Teks Utama), Dancing Script & Great Vibes (Font Script Estetik) -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Styling & Centering */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #e6f2ff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .judul-script {
+            font-family: 'Great Vibes', 'Dancing Script', cursive;
+        }
+
+        /* Container Card Utama */
+        .ewallet-card {
+            background-color: #ffffff;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 2px dashed #ffb3d1;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .ewallet-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Banner Polkadot KUNING & PINK */
+        .polkadot-banner {
+            background-color: #fff9d6;
+            background-image: 
+                radial-gradient(#ff66a3 20%, transparent 20%), 
+                radial-gradient(#ffd700 20%, transparent 20%);
+            background-size: 18px 18px;
+            background-position: 0 0, 9px 9px;
+            padding: 10px 25px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 2px dashed #ffffff;
+            box-shadow: 0 4px 10px rgba(255, 102, 163, 0.15);
+            margin-bottom: 15px;
+        }
+
+        /* Judul E-Wallet */
+        .ewallet-title {
+            font-size: 42px;
+            color: #ff3399;
+            margin: 0;
+            text-shadow: 1px 1px 2px #ffffff;
+        }
+
+        .sub-title {
+            color: #5c2a4d;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        /* Box Frame QR Code */
+        .qr-box {
+            background-color: #fff0f5;
+            border: 2px dashed #ff66a3;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0 20px 0;
+            display: inline-block;
+        }
+
+        .qr-box img {
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .qr-box img:hover {
+            transform: scale(1.05);
+        }
+
+        .wallet-names {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ff3385;
+            letter-spacing: 1px;
+            margin-top: 12px;
+            background-color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 15px;
+            border: 1px solid #ffb3d1;
+            display: inline-block;
+        }
+
+        /* Box Catatan Petunjuk */
+        .note-box {
+            background-color: #fffcc7;
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #5c2a4d;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            border-left: 4px solid #ffd700;
+            text-align: left;
+        }
+
+        /* Button Styling */
+        .btn-back {
+            background: linear-gradient(135deg, #ff66a3, #ff3385);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 102, 163, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-back:hover {
+            background: linear-gradient(135deg, #ff3385, #d61a6c);
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 51, 133, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ewallet-card">
+
+        <!-- HEADER BANNER -->
+        <div class="polkadot-banner">
+            <h1 class="judul-script ewallet-title">Pembayaran E-Wallet</h1>
+        </div>
+
+        <div class="sub-title">Scan QR untuk Pembayaran</div>
+
+        <!-- GAMBAR QR CODE & METODE -->
+        <div class="qr-box">
+            <img src="qr.jpeg" width="200" alt="QR Code Pembayaran">
+            <br>
+            <div class="wallet-names">Dana / OVO / GoPay</div>
+        </div>
+
+        <!-- CATATAN INSTRUKSI -->
+        <div class="note-box">
+            <strong>Petunjuk:</strong> Setelah bayar, masukkan bukti pembayarannya di dalam form transaksi.
+        </div>
+
+        <!-- TOMBOL KEMBALI -->
+        <a href="transaksi.html" class="btn-back" onclick="pilihEWallet()">
+            Kembali ke Transaksi
+        </a>
+
+    </div>
+
+    <!-- JAVASCRIPT UNTUK INTERAKSI -->
+    <script>
+        // Simpan Pilihan Metode Pembayaran
+        function pilihEWallet() {
+            localStorage.setItem("metode_pembayaran", "E-Wallet (Dana / OVO / GoPay)");
+        }
+    </script>
+
+</body>
+
+</html>

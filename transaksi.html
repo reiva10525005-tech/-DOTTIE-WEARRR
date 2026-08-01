@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dottie Wear - Halaman Transaksi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body, table, td, button, font, a, input, textarea {
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        .judul-sambung {
+            font-family: 'Dancing Script', cursive !important;
+        }
+
+        .nav-link {
+            color: #5c2a4d;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .nav-link:hover {
+            background-color: #ff66a3;
+            color: white;
+        }
+
+        .polkadot-banner {
+            background-color: #fff9d6;
+            background-image: 
+                radial-gradient(#ff66a3 20%, transparent 20%), 
+                radial-gradient(#ffd700 20%, transparent 20%);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            padding: 12px 35px;
+            border-radius: 25px;
+            display: inline-block;
+            border: 2px dashed #ffffff;
+            box-shadow: 0 4px 10px rgba(255, 102, 163, 0.15);
+        }
+
+        .btn-aksi {
+            background: linear-gradient(135deg, #ff66a3, #ff3385);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(255, 102, 163, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-aksi:hover {
+            background: linear-gradient(135deg, #ff3385, #d61a6c);
+            transform: scale(1.05);
+        }
+
+        .btn-tambah {
+            background: #ffeef5;
+            color: #ff3385;
+            border: 1px dashed #ff66a3;
+            padding: 8px 16px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            display: inline-block;
+        }
+
+        /* STYLING INVOICE / STRUK */
+        .struk-card {
+            background: #ffffff;
+            width: 420px;
+            padding: 25px;
+            border-radius: 20px;
+            border: 3px dashed #ff66a3;
+            box-shadow: 0 10px 25px rgba(255, 102, 163, 0.2);
+            font-size: 13px;
+            color: #5c2a4d;
+            text-align: left;
+        }
+
+        /* Area pembayaran & alamat */
+        .area-pembayaran {
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid #ffccd8;
+            margin-top: 15px;
+        }
+
+        .input-alamat {
+            width: 95%;
+            padding: 8px 10px;
+            border: 1.5px solid #ffb3d1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            background-color: #ffffff;
+            margin-top: 3px;
+        }
+
+        .input-alamat:focus {
+            border-color: #ff3385;
+            box-shadow: 0 0 5px rgba(255, 102, 163, 0.3);
+        }
+
+        /* Container QRIS */
+        #qris-container {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            display: none;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #area-invoice, #area-invoice * { visibility: visible; }
+            #area-invoice { position: absolute; left: 0; top: 0; width: 100%; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+
+<body bgcolor="#e6f2ff">
+
+<center>
+
+<table border="0" width="100%" cellspacing="0" cellpadding="15" style="border-radius: 15px; overflow: hidden; background-color: #ffffff; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+
+<!-- HEADER -->
+<tr>
+<td colspan="3" background="HEAD.jpg" align="center" height="130" style="background-size: cover; background-position: center;">
+    <span class="judul-sambung" style="font-size: 52px; color: #ff66a3; font-weight: bold;">Dottie Wear</span>
+    <br>
+    <font color="#ff3385" size="4"><b>fashion wanita modern</b></font>
+</td>
+</tr>
+
+<!-- MENU NAVIGASI -->
+<tr bgcolor="#ffd1e6">
+<td colspan="3" align="center" style="padding: 10px;">
+    <a href="index.html" class="nav-link">HOME</a> |
+    <a href="detail1.html" class="nav-link">DETAIL PRODUK</a> |
+    <a href="transaksi.html" class="nav-link">TRANSAKSI</a> |
+    <a href="tentang.html" class="nav-link">TENTANG</a> |
+    <a href="kontak.html" class="nav-link">KONTAK</a> |
+    <a href="invoice.html" class="nav-link">INVOICE</a>
+</td>
+</tr>
+
+<tr>
+<!-- AREA UTAMA TRANSAKSI -->
+<td colspan="3" bgcolor="#fff5fa" align="center" style="padding: 30px;">
+
+    <div class="polkadot-banner">
+        <h1 class="judul-sambung" style="font-size: 40px; color: #ff3399; margin: 0;">
+            Keranjang & Transaksi
+        </h1>
+    </div>
+
+    <br><br>
+
+    <!-- DAFTAR ITEM BELANJAAN -->
+    <div style="background-color: #ffffff; border-radius: 20px; padding: 25px; border: 2px dashed #ffccd8; max-width: 600px; text-align: left;">
+        <h3 style="color: #ff3385; margin-top: 0;">🛍️ Item Keranjang Belanja:</h3>
+        
+        <table width="100%" id="tabel-keranjang" cellpadding="8" style="border-collapse: collapse; font-size: 14px; color: #5c2a4d;">
+            <!-- Isi keranjang dimuat oleh JS -->
+        </table>
+
+        <br>
+        <div align="right">
+            <a href="index.html" class="btn-tambah">+ Belanja Barang Lain (Ke Home)</a>
+        </div>
+        
+        <hr style="border: none; border-top: 2px dashed #ffccd8; margin: 20px 0;">
+
+        <!-- FITUR BARU: FORM ALAMAT PEMBELI -->
+        <div class="area-pembayaran">
+            <h4 style="color: #ff3385; margin-top: 0; margin-bottom: 12px;">📍 Data Pengiriman Pembeli:</h4>
+            <table border="0" cellpadding="4" width="100%">
+                <tr>
+                    <td width="30%"><b>Nama Pembeli:</b></td>
+                    <td><input type="text" id="nama_pembeli" class="input-alamat" placeholder="Masukkan nama lengkap"></td>
+                </tr>
+                <tr>
+                    <td><b>No. WhatsApp/HP:</b></td>
+                    <td><input type="text" id="nohp_pembeli" class="input-alamat" placeholder="Contoh: 08123456789"></td>
+                </tr>
+                <tr>
+                    <td valign="top" style="padding-top: 8px;"><b>Alamat Lengkap:</b></td>
+                    <td>
+                        <textarea id="alamat_pembeli" class="input-alamat" rows="3" placeholder="Jl. Nama Jalan No. X, RT/RW, Kecamatan, Kota"></textarea>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- PILIHAN METODE PEMBAYARAN -->
+        <div class="area-pembayaran">
+            <h4 style="color: #ff3385; margin-top: 0; margin-bottom: 10px;">💳 Pilih Metode Pembayaran:</h4>
+            <table border="0" cellpadding="5">
+                <tr>
+                    <td><input type="radio" name="pilih_metode" id="metode_qris" value="QRIS" checked></td>
+                    <td><label for="metode_qris"><b>QRIS</b> (Scan Digital)</label></td>
+                </tr>
+                <tr>
+                    <td><input type="radio" name="pilih_metode" id="metode_cod" value="COD"></td>
+                    <td><label for="metode_cod"><b>COD</b> (Bayar di Tempat)</label></td>
+                </tr>
+            </table>
+        </div>
+        <br>
+
+        <div align="center">
+            <button class="btn-aksi" onclick="selesaikanPembayaran()">Selesaikan Pembayaran & Cetak Struk</button>
+            <button class="btn-aksi" onclick="kosongkanKeranjang()" style="background: linear-gradient(135deg, #a0a0a0, #707070);">Reset Keranjang</button>
+        </div>
+    </div>
+
+    <br><br>
+
+    <!-- STRUK / INVOICE -->
+    <div id="area-invoice" style="display: none;">
+        <div class="polkadot-banner">
+            <h1 class="judul-sambung" style="font-size: 32px; color: #ff3399; margin: 0;">
+                Struk Pembelian Resmi
+            </h1>
+        </div>
+
+        <br><br>
+
+        <div class="struk-card">
+            <div align="center">
+                <span class="judul-sambung" style="font-size: 38px; color: #ff66a3; font-weight: bold;">Dottie Wear</span>
+                <br>
+                <font color="#ff3385" size="2"><b>Official Store - Bukti Pembayaran</b></font>
+                <p style="font-size: 11px; color: #777; margin: 5px 0;" id="inv-no">-</p>
+                <p style="font-size: 11px; color: #777; margin: 0;" id="inv-tgl">-</p>
+                <hr style="border-top: 1px dashed #ff66a3; margin: 12px 0;">
+            </div>
+
+            <!-- DETAIL ALAMAT PEMBELI DI INVOICE -->
+            <div style="background-color: #fff0f5; padding: 10px; border-radius: 10px; border: 1px dashed #ffccd8; margin-bottom: 12px; font-size: 12px;">
+                <p style="margin: 2px 0;"><b>Penerima:</b> <span id="inv-nama">-</span> (<span id="inv-nohp">-</span>)</p>
+                <p style="margin: 2px 0;"><b>Alamat:</b> <span id="inv-alamat">-</span></p>
+            </div>
+
+            <table width="100%" id="inv-items" cellpadding="4" style="font-size: 13px; color: #5c2a4d;">
+                <!-- Rincian barang -->
+            </table>
+
+            <hr style="border-top: 2px dashed #ff3385; margin: 10px 0;">
+
+            <table width="100%" style="font-weight: bold; color: #ff3385; font-size: 15px;">
+                <tr>
+                    <td>Status Ongkir:</td>
+                    <td align="right" style="color: #28a745;">GRATIS</td>
+                </tr>
+                <tr>
+                    <td>Metode Bayar:</td>
+                    <td align="right" id="inv-metode" style="color: #5c2a4d;">-</td>
+                </tr>
+                <tr>
+                    <td>TOTAL BAYAR:</td>
+                    <td align="right" id="inv-total">Rp0</td>
+                </tr>
+            </table>
+
+            <!-- KONSEP FOTO QRIS DINAMIS -->
+            <div id="qris-container">
+                <p style="font-size: 11px; margin-top: 0; color: #5c2a4d;">Silakan Scan QRIS berikut:</p>
+                <img id="qris-image" src="" alt="QRIS Payment" width="150" height="150" style="border: 4px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                <p style="font-size: 10px; color: #888; font-style: italic;">Atas Nama: DOTTIE WEAR STORE</p>
+            </div>
+
+            <br>
+            <div align="center">
+                <p style="color: #ff66a3; font-size: 11px; margin-bottom: 15px;">♡ Terima kasih telah berbelanja di Dottie Wear! ♡</p>
+                <div class="no-print">
+                    <button class="btn-aksi" onclick="window.print()" style="padding: 8px 18px; font-size: 13px;">🖨️ Cetak Struk / Save PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</td>
+</tr>
+
+<!-- FOOTER -->
+<tr bgcolor="#ff66a3">
+<td colspan="3" align="center" style="padding: 15px;">
+    <font color="white" size="3">
+        © 2026 Dottie Wear | Reiva Nursyahidatunnisa 10525005 IS-1 UTS KATI
+    </font>
+</td>
+</tr>
+
+</table>
+
+</center>
+
+<script>
+    // FUNGSI: Merapikan data keranjang (menggabungkan produk sama & hitung kuantitas)
+    function getGroupedCart() {
+        let rawCart = JSON.parse(localStorage.getItem("keranjang_dottie")) || [];
+        let grouped = [];
+
+        rawCart.forEach(item => {
+            let qty = item.jumlah || item.qty || 1;
+            let existing = grouped.find(g => g.nama === item.nama);
+            
+            if (existing) {
+                existing.jumlah += qty;
+            } else {
+                grouped.push({
+                    nama: item.nama,
+                    harga: item.harga,
+                    jumlah: qty
+                });
+            }
+        });
+
+        return grouped;
+    }
+
+    // Memuat isi keranjang ke dalam tabel
+    function muatKeranjang() {
+        let keranjang = getGroupedCart();
+        let tabel = document.getElementById("tabel-keranjang");
+        tabel.innerHTML = "";
+
+        if(keranjang.length === 0) {
+            tabel.innerHTML = "<tr><td colspan='2' align='center' style='color:#888; padding: 15px;'>Keranjang masih kosong. Klik 'Belanja Barang Lain' untuk memilih produk.</td></tr>";
+            return;
+        }
+
+        let total = 0;
+        keranjang.forEach((item, index) => {
+            let subtotal = item.harga * item.jumlah;
+            total += subtotal;
+            tabel.innerHTML += `
+                <tr style="border-bottom: 1px dashed #ffeef5;">
+                    <td>
+                        <b>${index + 1}. ${item.nama}</b> 
+                        <span style="color: #ff3385; font-weight: bold; font-size: 12px;">(x${item.jumlah})</span>
+                    </td>
+                    <td align="right">Rp${subtotal.toLocaleString('id-ID')}</td>
+                </tr>
+            `;
+        });
+
+        tabel.innerHTML += `
+            <tr style="font-weight: bold; color: #ff3385; background-color: #fff0f5;">
+                <td style="padding: 10px;">Total Keranjang:</td>
+                <td align="right" style="padding: 10px;">Rp${total.toLocaleString('id-ID')}</td>
+            </tr>
+        `;
+    }
+
+    // Fungsi Utama: Memunculkan Invoice / Struk & Menyimpan Data ke LocalStorage
+    function selesaikanPembayaran() {
+        let keranjang = getGroupedCart();
+        
+        // JIKA KERANJANG KOSONG (UNTUK TES LANGSUNG), ISI DUMMY BARANG DENGAN JUMLAH 2
+        if(keranjang.length === 0) {
+            let sampleData = [
+                { nama: "Pink Polkadot Dress (Sample)", harga: 150000, jumlah: 2 }
+            ];
+            localStorage.setItem("keranjang_dottie", JSON.stringify(sampleData));
+            keranjang = getGroupedCart();
+            muatKeranjang();
+        }
+
+        // AMBIL DATA ALAMAT PEMBELI DARI FORM
+        let nama = document.getElementById("nama_pembeli").value.trim();
+        let nohp = document.getElementById("nohp_pembeli").value.trim();
+        let alamat = document.getElementById("alamat_pembeli").value.trim();
+
+        // 1. Cek radio button metode pembayaran
+        let metodeDipilih = "";
+        const rbs = document.querySelectorAll('input[name="pilih_metode"]');
+        for (const rb of rbs) {
+            if (rb.checked) {
+                metodeDipilih = rb.value;
+                break;
+            }
+        }
+
+        // =========================================================
+        // PERBAIKAN: SIMPAN DATA PEMBELI KE LOCALSTORAGE
+        // AGAR HALAMAN INVOICE.HTML DAPAT MEMBACA NAMA & ALAMAT
+        // =========================================================
+        let dataPembeli = {
+            pengirim: "Dottie Store",
+            penerima: nama ? nama : "Pelanggan Dottie",
+            nama: nama ? nama : "Pelanggan Dottie",
+            nohp: nohp ? nohp : "-",
+            alamat: alamat ? alamat : "Alamat belum diisi",
+            metode: metodeDipilih
+        };
+        localStorage.setItem("pembeli_dottie", JSON.stringify(dataPembeli));
+
+        // Tampilkan data di struk bagian bawah transaksi.html
+        document.getElementById("inv-nama").innerText = dataPembeli.penerima;
+        document.getElementById("inv-nohp").innerText = dataPembeli.nohp;
+        document.getElementById("inv-alamat").innerText = dataPembeli.alamat;
+        document.getElementById("inv-metode").innerText = metodeDipilih;
+
+        // 2. Hitung total keseluruhan
+        let total = 0;
+        keranjang.forEach(item => {
+            total += (item.harga * item.jumlah);
+        });
+
+        // 3. Buat No Transaksi
+        const transID = "INV-" + Math.floor(100000 + Math.random() * 900000);
+
+        // 4. Logika QRIS
+        const qrisContainer = document.getElementById("qris-container");
+        const qrisImage = document.getElementById("qris-image");
+
+        if(metodeDipilih === "QRIS") {
+            qrisContainer.style.display = "block";
+            let rawDataQR = `DOTWEAR|${transID}|RP${total}`;
+            let encodedData = encodeURIComponent(rawDataQR);
+            qrisImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodedData}`;
+        } else {
+            qrisContainer.style.display = "none";
+            qrisImage.src = "";
+        }
+
+        // 5. Tanggal Transaksi
+        const now = new Date();
+        const tglFormatted = now.toLocaleDateString('id-ID', {
+            day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+
+        document.getElementById("inv-no").innerText = "No Transaksi: " + transID;
+        document.getElementById("inv-tgl").innerText = "Tanggal: " + tglFormatted;
+
+        // 6. Render Rincian Struk Pembelian
+        let invTable = document.getElementById("inv-items");
+        invTable.innerHTML = "";
+
+        keranjang.forEach(item => {
+            let subtotal = item.harga * item.jumlah;
+            invTable.innerHTML += `
+                <tr>
+                    <td>${item.nama} <small style="color: #777;">(x${item.jumlah})</small></td>
+                    <td align="right">Rp${subtotal.toLocaleString('id-ID')}</td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("inv-total").innerText = "Rp" + total.toLocaleString('id-ID');
+        
+        // 7. Tampilkan area invoice
+        const areaInv = document.getElementById("area-invoice");
+        areaInv.style.display = "block";
+        areaInv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function kosongkanKeranjang() {
+        localStorage.removeItem("keranjang_dottie");
+        localStorage.removeItem("pembeli_dottie"); // Hapus juga data pembeli
+        document.getElementById("area-invoice").style.display = "none";
+        document.getElementById("nama_pembeli").value = "";
+        document.getElementById("nohp_pembeli").value = "";
+        document.getElementById("alamat_pembeli").value = "";
+        muatKeranjang();
+    }
+
+    document.addEventListener("DOMContentLoaded", muatKeranjang);
+</script>
+
+</body>
+
+</html>

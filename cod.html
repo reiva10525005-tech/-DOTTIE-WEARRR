@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>COD (Cash On Delivery) - Dottie Wear</title>
+    <!-- Google Fonts: Poppins (Teks Utama), Dancing Script & Great Vibes (Font Script Estetik) -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Styling & Centering */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #e6f2ff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .judul-script {
+            font-family: 'Great Vibes', 'Dancing Script', cursive;
+        }
+
+        /* Container Card Utama */
+        .cod-card {
+            background-color: #ffffff;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 2px dashed #ffb3d1;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .cod-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Banner Polkadot KUNING & PINK */
+        .polkadot-banner {
+            background-color: #fff9d6;
+            background-image: 
+                radial-gradient(#ff66a3 20%, transparent 20%), 
+                radial-gradient(#ffd700 20%, transparent 20%);
+            background-size: 18px 18px;
+            background-position: 0 0, 9px 9px;
+            padding: 10px 25px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 2px dashed #ffffff;
+            box-shadow: 0 4px 10px rgba(255, 102, 163, 0.15);
+            margin-bottom: 20px;
+        }
+
+        /* Judul COD */
+        .cod-title {
+            font-size: 44px;
+            color: #ff3399;
+            margin: 0;
+            text-shadow: 1px 1px 2px #ffffff;
+        }
+
+        /* Box Informasi */
+        .info-box {
+            background-color: #fff0f5;
+            border: 1px dashed #ff66a3;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .info-item {
+            color: #5c2a4d;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .bullet-point {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #ff3385;
+            border-radius: 50%;
+            margin-right: 12px;
+            margin-top: 7px;
+            flex-shrink: 0;
+        }
+
+        /* Badge Status */
+        .status-badge {
+            background-color: #e6fffa;
+            color: #0d9488;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 15px;
+            border: 1px solid #99f6e4;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* Button Styling */
+        .btn-back {
+            background: linear-gradient(135deg, #ff66a3, #ff3385);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 102, 163, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-back:hover {
+            background: linear-gradient(135deg, #ff3385, #d61a6c);
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 51, 133, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cod-card">
+
+        <!-- HEADER BANNER -->
+        <div class="polkadot-banner">
+            <h2 class="judul-script cod-title">COD (Cash On Delivery)</h2>
+        </div>
+
+        <br>
+
+        <!-- STATUS BADGE -->
+        <div class="status-badge">
+            Metode Pembayaran Bayar di Tempat
+        </div>
+
+        <!-- INFO DETAIL -->
+        <div class="info-box">
+            <div class="info-item">
+                <span class="bullet-point"></span>
+                <span>Pesanan akan dibayar saat barang sudah sampai ke alamat tujuan.</span>
+            </div>
+            <div class="info-item">
+                <span class="bullet-point"></span>
+                <span>Pastikan alamat dan nomor HP sudah benar sebelum checkout.</span>
+            </div>
+        </div>
+
+        <br>
+
+        <!-- TOMBOL KEMBALI -->
+        <a href="transaksi.html" class="btn-back" onclick="pilihCOD()">
+            Kembali ke Transaksi
+        </a>
+
+    </div>
+
+    <!-- JAVASCRIPT UNTUK INTERAKSI -->
+    <script>
+        function pilihCOD() {
+            // Menyimpan metode pembayaran terpilih ke localStorage
+            localStorage.setItem("metode_pembayaran", "COD (Cash On Delivery)");
+        }
+    </script>
+
+</body>
+
+</html>

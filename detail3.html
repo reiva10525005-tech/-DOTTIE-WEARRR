@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Detail Produk - Zipper Jacket Polkadot</title>
+    <!-- Google Fonts: Poppins (Teks Utama) & Dancing Script (Judul Huruf Sambung) -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Styling */
+        body, table, td, button, input, select, font, a {
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        .judul-sambung {
+            font-family: 'Dancing Script', cursive !important;
+        }
+
+        /* Navigasi */
+        .nav-link {
+            color: #5c2a4d;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 15px;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .nav-link:hover {
+            background-color: #ff66a3;
+            color: white;
+        }
+
+        /* Image Styling */
+        img {
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Background Polkadot KUNING & PINK untuk Banner "Detail Produk" */
+        .polkadot-banner {
+            background-color: #fff9d6; /* Dasar Kuning Soft */
+            background-image: 
+                radial-gradient(#ff66a3 20%, transparent 20%), 
+                radial-gradient(#ffd700 20%, transparent 20%); /* Bintik Pink & Kuning */
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            padding: 12px 35px;
+            border-radius: 25px;
+            display: inline-block;
+            border: 2px dashed #ffffff;
+            box-shadow: 0 4px 10px rgba(255, 102, 163, 0.15);
+        }
+
+        /* Background Polkadot BIRU SOFT & PINK untuk Wadah Gambar Baju */
+        .polkadot-img-bg {
+            background-color: #E6F2FF; /* Dasar Biru Soft */
+            background-image: 
+                radial-gradient(#ff66a3 20%, transparent 20%); /* Bintik Pink */
+            background-size: 18px 18px;
+            background-position: 0 0, 9px 9px;
+            border-radius: 12px 0 0 12px;
+        }
+
+        /* Form Custom Input */
+        .form-input-custom {
+            padding: 8px 12px;
+            border: 2px solid #ffb3d1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            background-color: #ffffff;
+        }
+
+        .form-input-custom:focus {
+            border-color: #ff3385;
+        }
+
+        .radio-label {
+            margin-right: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            color: #5c2a4d;
+        }
+
+        /* Button Styling */
+        .btn-pesan {
+            background: linear-gradient(135deg, #ff66a3, #ff3385);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 102, 163, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-pesan:hover {
+            background: linear-gradient(135deg, #ff3385, #d61a6c);
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 51, 133, 0.4);
+        }
+
+        /* Box Perhitungan Total Bayar */
+        .total-box {
+            background-color: #ffe6f2;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: inline-block;
+            border: 1px dashed #ff66a3;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body bgcolor="#B6D9F2">
+
+<center>
+
+<table border="0" width="100%" cellspacing="0" cellpadding="15" style="border-radius: 15px; overflow: hidden; background-color: #ffffff; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+
+<!-- HEADER -->
+<tr>
+<td colspan="3" background="HEAD.jpg" align="center" height="120" style="background-size: cover; background-position: center;">
+    <span class="judul-sambung" style="font-size: 50px; color: #ff66a3; font-weight: bold;">Dottie Wear</span>
+    <br><br>
+    <font color="#ff3385" size="4"><b>Sweet • Stylish • Trendy</b></font>
+</td>
+</tr>
+
+<!-- MENU NAVIGASI -->
+<tr bgcolor="#ffd1e6">
+<td colspan="3" align="center">
+    <a href="index.html" class="nav-link">HOME</a> |
+    <a href="detail1.html" class="nav-link">DETAIL PRODUK</a> |
+    <a href="transaksi.html" class="nav-link">TRANSAKSI</a> |
+    <a href="tentang.html" class="nav-link">TENTANG</a> |
+    <a href="kontak.html" class="nav-link">KONTAK</a> |
+    <a href="invoice.html" class="nav-link">INVOICE</a>
+</td>
+</tr>
+
+<tr>
+
+<!-- SIDEBAR KIRI -->
+<td width="20%" bgcolor="#FFFFCC" valign="top" align="center" style="border-right: 2px dashed #ffd1e6;">
+    <div class="judul-sambung" style="font-size: 32px; color: #ff66a3; font-weight: bold;">Dottie Wear</div>
+    <br>
+    <font color="#ff66a3">
+        <p><b>Sweet • Stylish • Trendy</b></p>
+        <p>Modern Girls Outfit</p>
+    </font>
+</td>
+
+<!-- KONTEN UTAMA DETAIL PRODUK -->
+<td width="60%" bgcolor="#fff5fa" align="center">
+
+<br>
+
+<!-- BANNER JUDUL -->
+<div class="polkadot-banner">
+    <h1 align="center" class="judul-sambung" style="font-size: 42px; color: #ff3399; margin: 0; text-shadow: 1px 1px 2px #ffffff;">
+        Detail Produk
+    </h1>
+</div>
+
+<br><br>
+
+<table border="0" width="80%" cellpadding="20" align="center" style="background-color: #fff5cc; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+
+<tr>
+
+<!-- GAMBAR PRODUK DETAIL -->
+<td width="40%" align="center" class="polkadot-img-bg">
+    <img src="Cooper Funnel Neck Bomber Jacket (1).jpg" width="400">
+</td>
+
+<!-- DESKRIPSI & FORM ORDER DETAIL -->
+<td width="60%" bgcolor="#fff0f5" style="border-radius: 0 12px 12px 0; text-align: left;">
+
+<h2 class="judul-sambung" style="font-size: 36px; color: #ff3399; margin-top: 0; margin-bottom: 10px;">
+    Zipper Jacket Polkadot
+</h2>
+
+<p style="color: #5c2a4d; font-size: 14px; line-height: 1.6;">
+    Zipper polkadot dengan desain lucu dan stylish, cocok digunakan sebagai pelengkap outfit maupun aksesoris fashion sehari-hari. Praktis, nyaman digunakan, dan tampil trendy.
+</p>
+
+<p style="color: #5c2a4d; font-size: 13px; line-height: 1.7;">
+    <b>Size :</b> S-XL
+    <br><br>
+    <b>Bahan :</b> Tebal tapi tetap lembut, adem, dan nyaman dipakai
+    <br><br>
+    <b>Model :</b> Zipper jacket polkadot dengan resleting depan, mudah dipakai dan dilepas
+    <br><br>
+    <b>Motif :</b> Polkadot klasik yang memberi kesan clean, unik, dan tetap stylish
+    <br><br>
+    <b>Fit :</b> Relaxed fit, nyaman untuk aktivitas harian tanpa terasa ketat
+    <br><br>
+    <b>Cocok untuk :</b> Hangout, kuliah, jalan santai, atau outfit harian yang tetap rapi dan effortless
+</p>
+
+<h3 style="color: #d6336c; font-size: 20px; margin-bottom: 15px;">
+    Harga : <span id="harga-satuan">Rp170.000</span>
+</h3>
+
+<!-- FORM PESANAN -->
+<form id="orderForm">
+
+<label style="font-weight: 600; color: #5c2a4d;">Pilih Ukuran :</label>
+<br><br>
+
+<label class="radio-label"><input type="radio" name="ukuran" value="S"> S</label>
+<label class="radio-label"><input type="radio" name="ukuran" value="M"> M</label>
+<label class="radio-label"><input type="radio" name="ukuran" value="L"> L</label>
+<label class="radio-label"><input type="radio" name="ukuran" value="XL"> XL</label>
+
+<br><br>
+
+<label style="font-weight: 600; color: #5c2a4d;">Pilih Warna :</label>
+<br><br>
+
+<select id="pilihWarna" class="form-input-custom">
+    <option value="Soft Pink">Soft Pink</option>
+    <option value="Black White">Black White</option>
+    <option value="Brown Cream">Brown Cream</option>
+</select>
+
+<br><br>
+
+<label style="font-weight: 600; color: #5c2a4d;">Jumlah :</label>
+<br><br>
+<input type="number" id="jumlahInput" value="1" min="1" class="form-input-custom" style="width: 80px;" oninput="hitungTotal()">
+
+<br><br>
+
+<!-- TOTAL BAYAR OTOMATIS BERDASARKAN JAVASCRIPT -->
+<div class="total-box">
+    <span style="font-weight: 600; color: #5c2a4d;">Total Bayar : </span>
+    <span id="totalHarga" style="font-weight: 700; color: #ff3385; font-size: 18px;">Rp170.000</span>
+</div>
+
+<br>
+
+<button type="button" class="btn-pesan" onclick="prosesPemesanan()">
+    Pesan Sekarang
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+</table>
+
+<br>
+
+</td>
+
+<!-- SIDEBAR KANAN -->
+<td width="20%" bgcolor="#FFFFCC" valign="top" align="center" style="border-left: 2px dashed #ffd1e6;">
+    <div class="judul-sambung" style="font-size: 32px; color: #ff66a3; font-weight: bold;">Fashion Style</div>
+    <br>
+    <font color="#ff66a3">
+        <p><b>Polkadot Collection</b></p>
+        <p>Simple But Attractive</p>
+        <p>Cute • Elegant • Modern</p>
+    </font>
+</td>
+
+</tr>
+
+<!-- FOOTER -->
+<tr bgcolor="#ff66a3">
+<td colspan="3" align="center" style="padding: 15px;">
+    <font color="white" size="3">
+        © 2026 Dottie Wear | Reiva Nursyahidatunnisa 10525005 IS-1 UTS KATI
+    </font>
+</td>
+</tr>
+
+</table>
+
+</center>
+
+<!-- JAVASCRIPT LOGIKA SAMA SEPERTI DETAIL 1 -->
+<script>
+    const HARGA_SATUAN = 170000;
+
+    // Menghitung Total Harga Secara Otomatis Saat Jumlah Berubah
+    function hitungTotal() {
+        let jumlahInput = document.getElementById("jumlahInput").value;
+        let jumlah = parseInt(jumlahInput);
+
+        if (isNaN(jumlah) || jumlah < 1) {
+            jumlah = 1;
+        }
+
+        let total = HARGA_SATUAN * jumlah;
+        document.getElementById("totalHarga").innerText = "Rp" + total.toLocaleString('id-ID');
+    }
+
+    // Validasi & Simpan Ke Keranjang Transaksi
+    function prosesPemesanan() {
+        let ukuranRadios = document.getElementsByName("ukuran");
+        let ukuranTerpilih = "";
+
+        for (let radio of ukuranRadios) {
+            if (radio.checked) {
+                ukuranTerpilih = radio.value;
+                break;
+            }
+        }
+
+        if (!ukuranTerpilih) {
+            alert("Silakan pilih ukuran baju terlebih dahulu (S / M / L / XL)!");
+            return;
+        }
+
+        let warna = document.getElementById("pilihWarna").value;
+        let jumlah = parseInt(document.getElementById("jumlahInput").value);
+        if (isNaN(jumlah) || jumlah < 1) jumlah = 1;
+
+        let total = HARGA_SATUAN * jumlah;
+
+        // Ambil keranjang lama atau buat baru
+        let keranjang = JSON.parse(localStorage.getItem("keranjang_dottie")) || [];
+
+        // Buat nama produk beserta variannya
+        let namaProdukVarian = "Zipper Jacket Polkadot (" + ukuranTerpilih + " - " + warna + ")";
+
+        // Tambahkan produk baru ke dalam array keranjang
+        keranjang.push({
+            nama: namaProdukVarian,
+            harga: HARGA_SATUAN,
+            jumlah: jumlah
+        });
+
+        // Simpan kembali ke localStorage
+        localStorage.setItem("keranjang_dottie", JSON.stringify(keranjang));
+
+        alert("Produk berhasil ditambahkan ke keranjang!\n\nDetail Pesanan:\n- Nama: Zipper Jacket Polkadot\n- Ukuran: " + ukuranTerpilih + "\n- Warna: " + warna + "\n- Jumlah: " + jumlah + "\n- Total: Rp" + total.toLocaleString('id-ID') + "\n\nMenuju ke halaman Transaksi...");
+
+        // Navigasi Ke Halaman Transaksi
+        window.location.href = "transaksi.html";
+    }
+</script>
+
+</body>
+
+</html>

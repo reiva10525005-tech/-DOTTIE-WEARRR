@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dottie Wear - Official Store </title>
+    <!-- Google Fonts: Poppins & Dancing Script -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body, table, td, button, font, a, li {
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        .judul-sambung {
+            font-family: 'Dancing Script', cursive !important;
+        }
+
+        .nav-link {
+            color: #5c2a4d;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .nav-link:hover {
+            background-color: #ff66a3;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 102, 163, 0.3);
+        }
+
+        .polkadot-banner {
+            background-color: #fff9d6;
+            background-image: 
+                radial-gradient(#ff66a3 20%, transparent 20%), 
+                radial-gradient(#ffd700 20%, transparent 20%);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            padding: 12px 35px;
+            border-radius: 25px;
+            display: inline-block;
+            border: 2px dashed #ffffff;
+            box-shadow: 0 4px 10px rgba(255, 102, 163, 0.15);
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 15px;
+            border: 2px dashed #ffccd8;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px rgba(255, 102, 163, 0.2);
+            border-color: #ff66a3;
+        }
+
+        .product-img {
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.04);
+        }
+
+        .btn-beli {
+            background: linear-gradient(135deg, #ff66a3, #ff3385);
+            color: white;
+            border: none;
+            padding: 8px 22px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(255, 102, 163, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-beli:hover {
+            background: linear-gradient(135deg, #ff3385, #d61a6c);
+            transform: scale(1.06);
+            box-shadow: 0 5px 15px rgba(255, 51, 133, 0.4);
+        }
+
+        ul.kategori-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        ul.kategori-list li {
+            margin-bottom: 8px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #5c2a4d;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        ul.kategori-list li::before {
+            content: "♡";
+            margin-right: 8px;
+            color: #ff66a3;
+            font-weight: bold;
+        }
+
+        ul.kategori-list li:hover {
+            background-color: #ffeef5;
+            color: #ff3385;
+            padding-left: 14px;
+        }
+
+        .promo-box {
+            background: linear-gradient(135deg, #fff0f5, #fffcc7);
+            border-radius: 15px;
+            padding: 10px;
+            border: 1.5px dashed #ff99c8;
+            box-shadow: 0 4px 10px rgba(255, 102, 163, 0.1);
+        }
+
+        .bestseller-item {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1.5px solid #ffccd8;
+            transition: all 0.3s ease;
+        }
+
+        .bestseller-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(255, 102, 163, 0.2);
+            border-color: #ff66a3;
+        }
+    </style>
+</head>
+
+<body bgcolor="#e6f2ff">
+
+<center>
+
+<table border="0" width="100%" cellspacing="0" cellpadding="15" style="border-radius: 15px; overflow: hidden; background-color: #ffffff; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+
+<!-- HEADER -->
+<tr>
+<td colspan="3" background="HEAD.jpg" align="center" height="130" style="background-size: cover; background-position: center;">
+    <span class="judul-sambung" style="font-size: 52px; color: #ff66a3; font-weight: bold;">Dottie Wear</span>
+    <br>
+    <font color="#ff3385" size="4"><b>fashion wanita modern</b></font>
+</td>
+</tr>
+
+<!-- MENU NAVIGASI -->
+<tr bgcolor="#ffd1e6">
+<td colspan="3" align="center" style="padding: 10px;">
+    <a href="index.html" class="nav-link">HOME</a> |
+    <a href="detail1.html" class="nav-link">DETAIL PRODUK</a> |
+    <a href="transaksi.html" class="nav-link">TRANSAKSI</a> |
+    <a href="tentang.html" class="nav-link">TENTANG</a> |
+    <a href="kontak.html" class="nav-link">KONTAK</a> |
+    <a href="invoice.html" class="nav-link">INVOICE</a>
+</td>
+</tr>
+
+<tr>
+
+<!-- SIDEBAR KIRI -->
+<td width="20%" bgcolor="#FFFFCC" valign="top" style="border-right: 2px dashed #ffd1e6; padding: 20px 15px;">
+
+<div class="judul-sambung" align="center" style="font-size: 32px; color: #ff66a3; font-weight: bold;">Kategori</div>
+<br>
+
+<ul class="kategori-list">
+    <li>Dress Polkadot</li>
+    <li>Blouse Polkadot</li>
+    <li>Zipper Polkadot</li>
+    <li>Cardi Polkadot</li>
+    <li>Top Polkadot</li>
+    <li>Fitted Top Polkadot</li>
+    <li>Shirt Polkadot</li>
+    <li>Hoodie Polkadot</li>
+    <li>One Set Polkadot</li>
+</ul>
+
+<br>
+
+<!-- PROMO MARQUEE -->
+<div class="promo-box">
+    <marquee direction="up" height="150" scrollamount="2">
+        <div align="center">
+            <font color="#ff3385" size="3">
+                <b>
+                ♡ DISKON 30% <br><br>
+                ♡ GRATIS ONGKIR <br><br>
+                ♡ BELI 4 GRATIS 1
+                </b>
+            </font>
+        </div>
+    </marquee>
+</div>
+
+</td>
+
+<!-- KONTEN UTAMA (KATALOG PRODUK 3x3) -->
+<td width="60%" bgcolor="#fff5fa" align="center" style="padding: 25px 15px;" valign="top">
+
+    <div class="polkadot-banner">
+        <h1 class="judul-sambung" style="font-size: 42px; color: #ff3399; margin: 0; text-shadow: 1px 1px 2px #ffffff;">
+            Polkadot Series
+        </h1>
+    </div>
+
+    <br><br>
+
+    <table cellpadding="12" border="0" width="100%">
+
+    <!-- BARIS PRODUK 1 -->
+    <tr align="center" valign="top">
+    <td width="33%">
+        <div class="product-card">
+            <img src="download (1) (1).jpg" width="180" class="product-img"><br><br>
+            <font color="#5c2a4d"><b>Pink Polkadot Dress</b><br><font color="#ff3385" size="3"><b>Rp150.000</b></font></font><br><br>
+            <a href="detail1.html" onclick="pilihProduk('Pink Polkadot Dress', 150000, 'download (1) (1).jpg')"><button class="btn-beli">Beli Sekarang</button></a>
+        </div>
+    </td>
+    <td width="33%">
+        <div class="product-card">
+            <img src="Sweet Starry Sky Polka Dot Blouse (1) (1).jpg" width="180" class="product-img"><br><br>
+            <font color="#5c2a4d"><b>Polkadot Blouse</b><br><font color="#ff3385" size="3"><b>Rp110.000</b></font></font><br><br>
+            <a href="detail2.html" onclick="pilihProduk('Polkadot Blouse', 110000, 'Sweet Starry Sky Polka Dot Blouse (1) (1).jpg')"><button class="btn-beli">Beli Sekarang</button></a>
+        </div>
+    </td>
+    <td width="33%">
+        <div class="product-card">
+            <img src="Cooper Funnel Neck Bomber Jacket (1).jpg" width="180" class="product-img"><br><br>
+            <font color="#5c2a4d"><b>Zipper Polkadot</b><br><font color="#ff3385" size="3"><b>Rp170.000</b></font></font><br><br>
+            <a href="detail3.html" onclick="pilihProduk('Zipper Polkadot', 170000, 'Cooper Funnel Neck Bomber Jacket (1).jpg')"><button class="btn-beli">Beli Sekarang</button></a>
+        </div>
+    </td>
+    </tr>
+
+    <!-- BARIS PRODUK 2 -->
+    <tr align="center" valign="top">
+    <td>
+        <div class="product-card">
+            <img src="Petit Lace Polka Dot Cardigan - BLACK _ L.jpg" width="180" class="product-img"><br><br>
+            <font color="#5c2a4d"><b>Cardi Polkadot</b><br><font color="#ff3385" size="3"><b>Rp135.000</b></font></font><br><br>
+            <a href="detail4.html" onclick="pilihProduk('Cardi Polkadot', 135000, 'Petit Lace Polka Dot Cardigan - BLACK _ L.jpg')"><button class="btn-beli">Beli Sekarang</button></a>
+        </div>
+    </td>
+    <td>
+        <div class="product-card">
+            <img src="top.jpg" width="180" class="product-img"><br><br>
+            <font color="#5c2a4d"><b>Top Polkadot</b><br><font color="#ff3385" size="3"><b>Rp135.000</b></font></font><br><br>
+            <a href="detail5.html" onclick="pilihProduk('Top Polkadot', 135000, 'top.jpg')"><button class="btn-beli">Beli Sekarang</button></a>
+        </div>
+    </td>
+    <td>
+        <div class="product-card">
+            <img src="fitted top 400.jpg" width="180" class="product-img"><br><br>
+            <font color="#5c2a4d"><b>Fitted Top Polkadot</b><br><font color="#ff3385" size="3"><b>Rp125.000</b></font></font><br><br>
+            <a href="detail6.html" onclick="pilihProduk('Fitted Top Polkadot', 125000, 'fitted top 400.jpg')"><button class="btn-beli">Beli Sekarang</button></a>
+        </div>
+    </td>
+    </tr>
+
+    <!-- BARIS PRODUK 3 -->
+    <tr align="center" valign="top">
+    <td>
+        <div class="product-card">
+            <img src="shirt (1).jpg" width="180" class="product-img"><br><br>
+            <font color="#5c2a4d"><b>Shirt Polkadot</b><br><font color="#ff3385" size="3"><b>Rp150.000</b></font></font><br><br>
+            <a href="detail7.html" onclick="pilihProduk('Shirt Polkadot', 150000, 'shirt (1).jpg')"><button class="btn-beli">Beli Sekarang</button></a>
+        </div>
+    </td>
+    <td>
+        <div class="product-card">
+            <img src="hoodie (1).jpg" width="180" class="product-img"><br><br>
+            <font color="#5c2a4d"><b>Hoodie Polkadot</b><br><font color="#ff3385" size="3"><b>Rp175.000</b></font></font><br><br>
+            <a href="detail8.html" onclick="pilihProduk('Hoodie Polkadot', 175000, 'hoodie (1).jpg')"><button class="btn-beli">Beli Sekarang</button></a>
+        </div>
+    </td>
+    <td>
+        <div class="product-card">
+            <img src="oneset (1).jpg" width="180" class="product-img"><br><br>
+            <font color="#5c2a4d"><b>One Set Polkadot</b><br><font color="#ff3385" size="3"><b>Rp150.000</b></font></font><br><br>
+            <a href="detail9.html" onclick="pilihProduk('One Set Polkadot', 150000, 'oneset (1).jpg')"><button class="btn-beli">Beli Sekarang</button></a>
+        </div>
+    </td>
+    </tr>
+
+    </table>
+
+</td>
+
+<!-- SIDEBAR KANAN -->
+<td width="20%" bgcolor="#FFFFCC" valign="top" align="center" style="border-left: 2px dashed #ffd1e6; padding: 20px 15px;">
+
+<div class="judul-sambung" style="font-size: 32px; color: #ff66a3; font-weight: bold;">Best Seller</div>
+
+<br>
+
+<div class="bestseller-item">
+    <img src="download (1) (1).jpg" width="130" class="product-img">
+    <br><br>
+    <font color="#5c2a4d"><b>Dress Polkadot</b></font>
+</div>
+
+<div class="bestseller-item">
+    <img src="top.jpg" width="130" class="product-img">
+    <br><br>
+    <font color="#5c2a4d"><b>Top Polkadot</b></font>
+</div>
+
+<div class="bestseller-item">
+    <img src="hoodie (1).jpg" width="130" class="product-img">
+    <br><br>
+    <font color="#5c2a4d"><b>Hoodie Polkadot</b></font>
+</div>
+
+</td>
+
+</tr>
+
+<!-- FOOTER -->
+<tr bgcolor="#ff66a3">
+<td colspan="3" align="center" style="padding: 15px;">
+    <font color="white" size="3">
+        © 2026 Dottie Wear | Reiva Nursyahidatunnisa 10525005 IS-1 UTS KATI
+    </font>
+</td>
+</tr>
+
+</table>
+
+</center>
+
+<!-- JAVASCRIPT LOGIC DIPERBAIKI -->
+<!-- JAVASCRIPT INDEX.HTML (SUDAH DIPERBAIKI) -->
+<script>
+    function pilihProduk(nama, harga, gambar) {
+        // CUKUP SIMPAN DATA UNTUK HALAMAN DETAIL
+        // (Jangan masukkan ke keranjang dulu!)
+        localStorage.setItem("detail_nama", nama);
+        localStorage.setItem("detail_harga", harga);
+        localStorage.setItem("detail_gambar", gambar);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const listItems = document.querySelectorAll(".kategori-list li");
+        listItems.forEach(item => {
+            item.addEventListener("click", function() {
+                let namaKat = this.textContent.trim();
+                alert("Kategori '" + namaKat + "' dipilih! Menampilkan koleksi " + namaKat + ".");
+            });
+        });
+    });
+</script></body>
+
+</html>
